@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokédex Clássica Premium</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="pokedex-shell">
+    <section class="left-panel">
+      <div class="top-lights">
+        <span class="light big blue"></span>
+        <span class="light red"></span>
+        <span class="light yellow"></span>
+        <span class="light green"></span>
+      </div>
+
+      <div class="screen left-screen">
+        <div class="screen-header">
+          <div>
+            <h1>Pokédex</h1>
+            <p>Catálogo completo por geração</p>
+          </div>
+
+          <div class="screen-actions">
+            <select id="generationSelect"></select>
+            <select id="languageSelect">
+              <option value="pt-BR">Português</option>
+              <option value="en">English</option>
+              <option value="ja-Hrkt">日本語</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="es">Español</option>
+              <option value="it">Italiano</option>
+              <option value="ko">한국어</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Buscar por nome ou número..." />
+        </div>
+
+        <ul class="pokemon-list" id="pokemonList"></ul>
+      </div>
+    </section>
+
+    <section class="right-panel">
+      <div class="screen right-screen" id="detailScreen">
+        <div class="empty-state">
+          <h2>Selecione um Pokémon</h2>
+          <p>Escolha a geração, pesquise e clique em um Pokémon para abrir a ficha completa.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

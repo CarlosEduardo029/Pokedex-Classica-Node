@@ -1,0 +1,562 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --red-1: #d62828;
+  --red-2: #a81f1f;
+  --red-3: #7f1414;
+  --metal: #d8d8d8;
+  --metal-dark: #b7b7b7;
+  --screen: #b8d0b5;
+  --screen-dark: #5d755d;
+  --ink: #172017;
+  --shadow: rgba(0, 0, 0, 0.28);
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 80, 80, 0.16), transparent 22%),
+    radial-gradient(circle at top right, rgba(87, 168, 255, 0.14), transparent 24%),
+    radial-gradient(circle at bottom, rgba(255, 202, 58, 0.08), transparent 20%),
+    linear-gradient(135deg, #2b313d 0%, #1a1f28 45%, #10141b 100%);
+  color: white;
+  padding: 14px;
+}
+
+.pokedex-shell {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.left-panel,
+.right-panel {
+  background: linear-gradient(180deg, var(--red-1), var(--red-2));
+  border: 7px solid var(--red-3);
+  border-radius: 26px;
+  box-shadow: 0 14px 30px var(--shadow);
+  padding: 14px;
+  position: relative;
+}
+
+.top-lights {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.light {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 8px rgba(255,255,255,.55);
+  border: 2px solid rgba(255,255,255,.25);
+}
+
+.light.big {
+  width: 34px;
+  height: 34px;
+}
+
+.blue { background: #57a8ff; }
+.red { background: #ff595e; }
+.yellow { background: #ffca3a; }
+.green { background: #8ac926; }
+
+.screen {
+  background: linear-gradient(180deg, var(--metal), var(--metal-dark));
+  border: 5px solid #9a9a9a;
+  border-radius: 22px;
+  padding: 14px;
+}
+
+.left-screen {
+  height: 760px;
+  display: flex;
+  flex-direction: column;
+}
+
+.right-screen {
+  min-height: 760px;
+}
+
+.screen-header {
+  margin-bottom: 10px;
+}
+
+.screen-header h1 {
+  color: #222;
+  font-size: 1.9rem;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.screen-header p {
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.screen-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+select,
+input,
+button {
+  font: inherit;
+}
+
+select,
+input {
+  width: 100%;
+  border: 3px solid #505050;
+  background: #fdfdfd;
+  border-radius: 12px;
+  padding: 10px 12px;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.search-box {
+  margin-bottom: 10px;
+}
+
+.pokemon-list {
+  list-style: none;
+  background: linear-gradient(180deg, var(--screen), #a5bca2);
+  border: 5px solid var(--screen-dark);
+  border-radius: 18px;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  max-height: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: #6a806a #dce8dc;
+}
+
+.pokemon-list::-webkit-scrollbar,
+.scroll-area::-webkit-scrollbar {
+  width: 10px;
+}
+
+.pokemon-list::-webkit-scrollbar-track,
+.scroll-area::-webkit-scrollbar-track {
+  background: #dce8dc;
+  border-radius: 999px;
+}
+
+.pokemon-list::-webkit-scrollbar-thumb,
+.scroll-area::-webkit-scrollbar-thumb {
+  background: #6a806a;
+  border-radius: 999px;
+}
+
+.pokemon-list button {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(255,255,255,.76);
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+  font-size: 0.98rem;
+}
+
+.pokemon-list button:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+  box-shadow: 0 6px 14px rgba(0,0,0,.10);
+}
+
+.pokemon-list-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+  display: inline-block;
+}
+
+.empty-state {
+  min-height: 100%;
+  background: linear-gradient(180deg, var(--screen), #a6bda3);
+  border: 5px solid var(--screen-dark);
+  border-radius: 18px;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.detail-card {
+  background: linear-gradient(180deg, var(--screen), #a6bda3);
+  border: 5px solid var(--screen-dark);
+  border-radius: 18px;
+  color: var(--ink);
+  padding: 14px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.hero-media {
+  background: linear-gradient(180deg, #eff7ef, #dce9dc);
+  border: 4px solid #667766;
+  border-radius: 16px;
+  padding: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.image-stage {
+  width: 100%;
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.image-stage img {
+  width: 100%;
+  max-width: 180px;
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+.hero-media:hover .pokemon-static {
+  opacity: 0;
+  transform: scale(.95);
+}
+
+.hero-media:hover .pokemon-animated {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.pokemon-static,
+.pokemon-animated {
+  grid-area: 1 / 1;
+}
+
+.pokemon-animated {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 170px !important;
+  max-height: 170px;
+}
+
+.hero-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.ui-btn {
+  border: none;
+  background: #222;
+  color: white;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+.ui-btn:hover {
+  transform: translateY(-1px);
+  opacity: .95;
+}
+
+.hero-info h2 {
+  font-size: 1.7rem;
+  margin-bottom: 4px;
+  text-transform: capitalize;
+}
+
+.hero-info .sub {
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 0.98rem;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 2px solid rgba(0,0,0,.12);
+  color: white;
+}
+
+.small-badge {
+  font-size: 0.82rem;
+  padding: 5px 9px;
+}
+
+.flavor {
+  background: rgba(255,255,255,.65);
+  border: 3px solid #667766;
+  border-radius: 12px;
+  padding: 10px;
+  line-height: 1.45;
+  font-size: 0.95rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0 12px;
+}
+
+.tab-btn {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.7);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: .18s ease;
+}
+
+.tab-btn:hover {
+  transform: translateY(-1px);
+}
+
+.tab-btn.active {
+  background: #223022;
+  color: white;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.info-card {
+  background: rgba(255,255,255,.65);
+  border: 3px solid #667766;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.info-card h3 {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px dashed rgba(0,0,0,.12);
+  font-size: 0.94rem;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.type-group {
+  margin-bottom: 12px;
+}
+
+.type-group:last-child {
+  margin-bottom: 0;
+}
+
+.type-title {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.type-group-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stats {
+  display: grid;
+  gap: 8px;
+}
+
+.stat-line {
+  display: grid;
+  grid-template-columns: 85px 1fr 38px;
+  gap: 8px;
+  align-items: center;
+}
+
+.bar {
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #cfdbcf;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1b4332, #2d6a4f);
+}
+
+.abilities-list,
+.moves-list,
+.evo-list,
+.languages-list {
+  display: grid;
+  gap: 8px;
+}
+
+.ability-item,
+.move-item,
+.evo-item,
+.lang-item {
+  background: rgba(255,255,255,.68);
+  border: 2px solid #667766;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.94rem;
+}
+
+.moves-list {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.languages-list {
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.evo-list {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.evo-item {
+  text-align: center;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.evo-item:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 8px 16px rgba(0,0,0,.10);
+}
+
+.evo-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+
+.loading {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Cores dos tipos */
+.type-normal { background: #a8a77a; }
+.type-fire { background: #ee8130; }
+.type-water { background: #6390f0; }
+.type-electric { background: #f7d02c; color: #2b2b2b; }
+.type-grass { background: #7ac74c; }
+.type-ice { background: #96d9d6; color: #2b2b2b; }
+.type-fighting { background: #c22e28; }
+.type-poison { background: #a33ea1; }
+.type-ground { background: #e2bf65; color: #2b2b2b; }
+.type-flying { background: #a98ff3; }
+.type-psychic { background: #f95587; }
+.type-bug { background: #a6b91a; }
+.type-rock { background: #b6a136; }
+.type-ghost { background: #735797; }
+.type-dragon { background: #6f35fc; }
+.type-dark { background: #705746; }
+.type-steel { background: #b7b7ce; color: #2b2b2b; }
+.type-fairy { background: #d685ad; }
+
+@media (max-width: 1100px) {
+  .pokedex-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .left-screen,
+  .right-screen {
+    height: auto;
+    min-height: auto;
+  }
+
+  .pokemon-list {
+    max-height: 420px;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    padding: 10px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .screen-header h1 {
+    font-size: 1.55rem;
+  }
+}
